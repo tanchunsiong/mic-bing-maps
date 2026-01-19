@@ -119,7 +119,7 @@ MIT License
 
 ## Links
 
-- Blog post: [www.tanchunsiong.com](https://www.tanchunsiong.com)
+- Blog post: [Bing Maps and WiFi Indoor Positioning with Microsoft Technologies](https://www.tanchunsiong.com/2010/03/bing-maps-and-wifi-indoor-positioning-with-microsoft-technologies/)
 - GitHub: [github.com/tanchunsiong](https://github.com/tanchunsiong)
 - LinkedIn: [linkedin.com/in/tanchunsiong](https://linkedin.com/in/tanchunsiong)
 - X: [x.com/tanchunsiong](https://x.com/tanchunsiong)
