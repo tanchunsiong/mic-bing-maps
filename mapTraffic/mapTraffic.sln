@@ -1,0 +1,26 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 10.00
+# Visual Studio 2008
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "mapTraffic", "mapTraffic\mapTraffic.csproj", "{77065793-B989-4CC1-855E-63181FF873D5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "mapTraffic.Web", "mapTraffic.Web\mapTraffic.Web.csproj", "{017E7BC0-4DA0-4015-A9C0-4783956998DC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{77065793-B989-4CC1-855E-63181FF873D5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{77065793-B989-4CC1-855E-63181FF873D5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{77065793-B989-4CC1-855E-63181FF873D5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{77065793-B989-4CC1-855E-63181FF873D5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{017E7BC0-4DA0-4015-A9C0-4783956998DC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{017E7BC0-4DA0-4015-A9C0-4783956998DC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{017E7BC0-4DA0-4015-A9C0-4783956998DC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{017E7BC0-4DA0-4015-A9C0-4783956998DC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

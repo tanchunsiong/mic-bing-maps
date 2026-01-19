@@ -1,0 +1,9 @@
+﻿<UserControl x:Class="mapTraffic.MainPage"
+     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:m="clr-namespace:Microsoft.VirtualEarth.MapControl;assembly=Microsoft.VirtualEarth.MapControl" 
+    Width="600" Height="600">
+    <Grid x:Name="LayoutRoot" Background="White">
+        <m:Map Name="VirtualEarthControl" Mode="Aerial" ></m:Map>
+    </Grid>
+</UserControl>

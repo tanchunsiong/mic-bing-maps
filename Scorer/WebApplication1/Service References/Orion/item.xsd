@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://inference.location.live.com" elementFormDefault="qualified" targetNamespace="http://inference.location.live.com" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://inference1.location.live-int.com/inferenceservice/v21/?xsd=xsd1" namespace="http://microsoft.com/wsdl/types/" />
+  <xs:element name="GetLocationUsingFingerprint">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" maxOccurs="1" name="RequestHeader" type="tns:RequestHeader" />
+        <xs:element minOccurs="0" maxOccurs="1" name="TileParameters" type="tns:TileParameters" />
+        <xs:element minOccurs="0" maxOccurs="1" name="BeaconFingerprint" type="tns:BeaconFingerprint" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="RequestHeader">
+    <xs:sequence>
+      <xs:element minOccurs="1" maxOccurs="1" name="Timestamp" type="xs:dateTime" />
+      <xs:element xmlns:q1="http://microsoft.com/wsdl/types/" minOccurs="1" maxOccurs="1" name="ApplicationId" type="q1:guid" />
+      <xs:element xmlns:q2="http://microsoft.com/wsdl/types/" minOccurs="1" maxOccurs="1" name="TrackingId" type="q2:guid" />
+      <xs:element minOccurs="0" maxOccurs="1" name="DeviceProfile" type="tns:DeviceProfile" />
+      <xs:element minOccurs="0" maxOccurs="1" name="Authorization" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="DeviceProfile">
+    <xs:attribute xmlns:q3="http://microsoft.com/wsdl/types/" name="ClientGuid" type="q3:guid" use="required" />
+    <xs:attribute name="DeviceType" type="xs:string" />
+    <xs:attribute name="OSVersion" type="xs:string" />
+    <xs:attribute name="LFVersion" type="xs:string" />
+    <xs:attribute name="Platform" type="xs:string" />
+    <xs:attribute name="ExtendedDeviceInfo" type="xs:string" />
+  </xs:complexType>
+  <xs:complexType name="TileParameters">
+    <xs:attribute default="128000" name="TileSizeInBytes" type="xs:int" />
+    <xs:attribute default="1024000" name="DownloadSizeLimitHint" type="xs:int" />
+    <xs:attribute name="BlobType" type="xs:string" />
+    <xs:attribute name="DeltaType" type="xs:string" />
+    <xs:attribute name="IncludeTileData" type="xs:string" />
+    <xs:attribute name="BeaconGroupMask" type="xs:string" />
+    <xs:attribute name="EncodingType" type="xs:string" />
+  </xs:complexType>
+  <xs:complexType name="BeaconFingerprint">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="Detections" type="tns:ArrayOfDetection" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfDetection">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Detection" nillable="true" type="tns:Detection" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Detection" />
+  <xs:complexType name="wifi7">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Detection">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="WifiIdentifier" type="tns:WifiIdentifier" />
+        </xs:sequence>
+        <xs:attribute name="sig" type="xs:int" use="required" />
+        <xs:attribute name="cs" type="xs:string" />
+        <xs:attribute name="csm" type="xs:int" use="required" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="WifiIdentifier">
+    <xs:attribute name="BssId" type="xs:string" />
+    <xs:attribute name="ssid" type="xs:string" />
+  </xs:complexType>
+  <xs:complexType name="umts7">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Detection">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="UmtsIdentifier" type="tns:UmtsIdentifier" />
+        </xs:sequence>
+        <xs:attribute name="fiul" type="xs:int" use="required" />
+        <xs:attribute name="fidl" type="xs:int" use="required" />
+        <xs:attribute name="fint" type="xs:int" use="required" />
+        <xs:attribute name="psc" type="xs:int" use="required" />
+        <xs:attribute name="nmr" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="UmtsIdentifier">
+    <xs:attribute name="mcc" type="xs:short" use="required" />
+    <xs:attribute name="mnc" type="xs:short" use="required" />
+    <xs:attribute name="cid" type="xs:int" use="required" />
+  </xs:complexType>
+  <xs:complexType name="GsmDetection">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Detection">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="BeaconSignalStrength" type="tns:BeaconSignalStrength" />
+          <xs:element minOccurs="0" maxOccurs="1" name="GsmIdentifier" type="tns:GsmIdentifier" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="BeaconSignalStrength">
+    <xs:attribute default="3.40282347E+38" name="sig" type="xs:float" />
+    <xs:attribute default="3.40282347E+38" name="min" type="xs:float" />
+    <xs:attribute default="3.40282347E+38" name="max" type="xs:float" />
+  </xs:complexType>
+  <xs:complexType name="GsmIdentifier">
+    <xs:attribute name="mcc" type="xs:short" use="required" />
+    <xs:attribute name="mnc" type="xs:short" use="required" />
+    <xs:attribute name="lac" type="xs:int" use="required" />
+    <xs:attribute name="cid" type="xs:int" use="required" />
+  </xs:complexType>
+  <xs:complexType name="cdma7">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Detection">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="CdmaIdentifier" type="tns:CdmaIdentifier" />
+        </xs:sequence>
+        <xs:attribute name="la" type="xs:int" use="required" />
+        <xs:attribute name="lo" type="xs:int" use="required" />
+        <xs:attribute default="-1" name="pn" type="xs:int" />
+        <xs:attribute default="-1" name="week" type="xs:int" />
+        <xs:attribute default="-1" name="sec" type="xs:int" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="CdmaIdentifier">
+    <xs:attribute name="nid" type="xs:int" use="required" />
+    <xs:attribute name="sid" type="xs:int" use="required" />
+    <xs:attribute name="bsid" type="xs:int" use="required" />
+  </xs:complexType>
+  <xs:complexType name="WifiDetection">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Detection">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="BeaconSignalStrength" type="tns:BeaconSignalStrength" />
+          <xs:element minOccurs="0" maxOccurs="1" name="WifiIdentifier" type="tns:WifiIdentifier" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="UmtsDetection">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Detection">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="BeaconSignalStrength" type="tns:BeaconSignalStrength" />
+          <xs:element minOccurs="0" maxOccurs="1" name="UmtsIdentifier" type="tns:UmtsIdentifier" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="CdmaDetection">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Detection">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="BeaconSignalStrength" type="tns:BeaconSignalStrength" />
+          <xs:element minOccurs="0" maxOccurs="1" name="CdmaIdentifier" type="tns:CdmaIdentifier" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="gsm7">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Detection">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="GsmIdentifier" type="tns:GsmIdentifier" />
+          <xs:element minOccurs="0" maxOccurs="1" name="NmrList" type="tns:ArrayOfGsmNmr" />
+        </xs:sequence>
+        <xs:attribute default="-1" name="ta" type="xs:int" />
+        <xs:attribute default="0" name="nmrCount" type="xs:int" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfGsmNmr">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="GsmNmr" nillable="true" type="tns:GsmNmr" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="GsmNmr">
+    <xs:attribute name="arfcn" type="xs:int" use="required" />
+    <xs:attribute name="bsic" type="xs:int" use="required" />
+    <xs:attribute name="rxlev" type="xs:int" use="required" />
+  </xs:complexType>
+  <xs:element name="GetLocationUsingFingerprintResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" maxOccurs="1" name="GetLocationUsingFingerprintResult" type="tns:Result" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="Result">
+    <xs:sequence>
+      <xs:element minOccurs="1" maxOccurs="1" name="ResponseStatus" type="tns:ResponseStatus" />
+      <xs:element minOccurs="0" maxOccurs="1" name="LocationResult" type="tns:LocationResult" />
+      <xs:element minOccurs="0" maxOccurs="1" name="ExtendedV21Result" type="tns:ExtendedV21Result" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="ResponseStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Success" />
+      <xs:enumeration value="ServerError" />
+      <xs:enumeration value="InputValidationFailed" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="LocationResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="ResolverStatus" type="tns:ResolverStatus" />
+      <xs:element minOccurs="0" maxOccurs="1" name="ResolvedPosition" type="tns:Position" />
+      <xs:element minOccurs="1" maxOccurs="1" name="RadialUncertainty" type="xs:int" />
+      <xs:element minOccurs="0" maxOccurs="1" name="TileResult" type="xs:string" />
+      <xs:element xmlns:q4="http://microsoft.com/wsdl/types/" minOccurs="1" maxOccurs="1" name="TrackingId" type="q4:guid" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ResolverStatus">
+    <xs:attribute name="Status" type="tns:ResolverResult" use="required" />
+    <xs:attribute name="Source" type="tns:ResolverSource" use="required" />
+  </xs:complexType>
+  <xs:simpleType name="ResolverResult">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Success" />
+      <xs:enumeration value="CouldNotDetermineLocation" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ResolverSource">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="NotApplicable" />
+      <xs:enumeration value="Internal" />
+      <xs:enumeration value="External" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="Position">
+    <xs:attribute name="Latitude" type="xs:double" use="required" />
+    <xs:attribute name="Longitude" type="xs:double" use="required" />
+    <xs:attribute name="Altitude" type="xs:float" use="required" />
+  </xs:complexType>
+  <xs:complexType name="ExtendedV21Result">
+    <xs:attribute name="CrowdSourcingLevel" type="tns:CrowdSourcingLevel" use="required" />
+    <xs:attribute name="ServerUtcTime" type="xs:dateTime" use="required" />
+  </xs:complexType>
+  <xs:simpleType name="CrowdSourcingLevel">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="None" />
+      <xs:enumeration value="Low" />
+      <xs:enumeration value="Medium" />
+      <xs:enumeration value="High" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="GetTileUsingPosition">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" maxOccurs="1" name="RequestHeader" type="tns:RequestHeader" />
+        <xs:element minOccurs="0" maxOccurs="1" name="TileParameters" type="tns:TileParameters" />
+        <xs:element minOccurs="0" maxOccurs="1" name="Position" type="tns:Position" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetTileUsingPositionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" maxOccurs="1" name="GetTileUsingPositionResult" type="tns:TilingResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="TilingResult">
+    <xs:sequence>
+      <xs:element minOccurs="1" maxOccurs="1" name="ResponseStatus" type="tns:ResponseStatus" />
+      <xs:element minOccurs="0" maxOccurs="1" name="TileResult" type="xs:string" />
+      <xs:element xmlns:q5="http://microsoft.com/wsdl/types/" minOccurs="1" maxOccurs="1" name="TrackingId" type="q5:guid" />
+      <xs:element minOccurs="0" maxOccurs="1" name="ExtendedV21Result" type="tns:ExtendedV21Result" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetTileUsingId">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" maxOccurs="1" name="RequestHeader" type="tns:RequestHeader" />
+        <xs:element minOccurs="0" maxOccurs="1" name="TileParameters" type="tns:TileParameters" />
+        <xs:element minOccurs="0" maxOccurs="1" name="TileIdentifiers" type="tns:ArrayOfTileIdentifier" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="ArrayOfTileIdentifier">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="TileIdentifier" nillable="true" type="tns:TileIdentifier" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="TileIdentifier">
+    <xs:attribute name="TileId" type="xs:string" />
+    <xs:attribute xmlns:q6="http://microsoft.com/wsdl/types/" name="CachedVersion" type="q6:guid" use="required" />
+  </xs:complexType>
+  <xs:element name="GetTileUsingIdResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" maxOccurs="1" name="GetTileUsingIdResult" type="tns:TilingResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
